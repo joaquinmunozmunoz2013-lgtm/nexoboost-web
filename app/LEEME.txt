@@ -15,9 +15,9 @@ FUNCIONES
 - Perfiles de recomendaciones: gráficos integrados, competitivo y streamer.
 - Pantalla de ajustes con perfil, sistema, privacidad y alcance de las funciones.
 - Asistente local basado en reglas y guías para RAM, almacenamiento, lag, juegos y streaming; no es un modelo de IA online y no guarda ni envía el chat.
-- Biblioteca de 198 fichas: 130 de rendimiento y 68 de personalización/accesibilidad, cada una con cambio, impacto esperado, riesgo y fuente. Usa búsqueda y categorías; el texto largo se ajusta para que no quede cortado. No se aplican solas.
+- Biblioteca de 197 fichas: 129 de rendimiento y 68 de personalización/accesibilidad, cada una con cambio, impacto esperado, riesgo y fuente. Usa búsqueda, categorías y filtro de plan; el texto largo se ajusta para que no quede cortado. No se aplican solas.
 - Ventana que se adapta mejor al espacio de pantalla, entrada gradual y botones con transición al pasar el cursor.
-- Planes escalonados en vista previa: Base, Plus y Creator aumentan biblioteca/funciones. No tienen precios configurados, cobros ni bloqueos activos.
+- Planes escalonados en vista previa: Base incluye 42 fichas, Plus 126 y Creator 197. Cada nivel incluye el anterior. No tienen precios configurados, cobros ni bloqueos activos.
 - Prueba de ping opcional en Windows: envía cuatro solicitudes al único host que escriba el usuario y espera diez segundos entre mediciones. Ese servidor podría registrar la IP pública; el ping puede diferir del juego. La versión Linux no incluye esta prueba todavía.
 - Planes Base, Plus y Creator en vista previa. No hay cobros, tarjetas ni desbloqueos reales.
 
