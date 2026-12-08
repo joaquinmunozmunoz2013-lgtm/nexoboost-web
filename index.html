@@ -39,20 +39,24 @@
 .community-card select{padding:8px;margin:0 5px 5px 0;border-radius:8px;background:#221b3a;color:white;border:1px solid #7863a5}
 .community-card a{color:var(--lime);border:1px solid #7863a5}
 @media(max-width:680px){.community-grid{grid-template-columns:1fr}}
+
+.price-list{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:8px 0 13px;padding:9px;border-radius:9px;background:#100d24;color:var(--text)}
+.price-list dd{margin:0;font-weight:750}.price-list dt{margin:0}
+.plan-price{font-weight:750;color:var(--accent);min-height:0!important}
 </style>
 </head>
 <body>
 <header class="wrap nav">
   <a class="brand" href="#inicio" aria-label="NexoBoost inicio"><span class="brand-mark">✳</span><span>Nexo<em>Boost</em></span></a>
-  <nav><a href="#funciones">Funciones</a><a href="#seguridad">Cómo funciona</a><a href="#planes">Planes</a><a href="#calificaciones">Calificaciones</a><a class="nav-cta" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.2.0/NexoBoost-actualizado.exe">Descargar .exe ↗</a></nav>
+  <nav><a href="#funciones">Funciones</a><a href="#seguridad">Cómo funciona</a><a href="#planes">Planes</a><a href="#calificaciones">Calificaciones</a><a class="nav-cta" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.0/NexoBoost-actualizado.exe">Descargar .exe ↗</a></nav>
 </header>
 <main id="inicio">
   <section class="wrap hero">
     <div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> WINDOWS 10/11 · LINUX</div>
       <h1>Tu PC tiene<br>un <span class="shine">siguiente nivel.</span></h1>
       <p class="lead">Mira la RAM y el espacio disponible, revisa consejos de red y juegos, y elige un perfil para gráficos integrados, competitivo o streaming. Cada paso queda bajo tu control.</p>
-      <div class="actions"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.2.0/NexoBoost-actualizado.exe">↓&nbsp; Descargar .exe para Windows</a><a class="btn secondary" href="app/demo.html">▶&nbsp; Ver demo</a></div>
-      <p class="small">✦ Windows 10/11: <a href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.2.0/NexoBoost-actualizado.exe">.exe</a> · Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">paquete completo con la biblioteca</a></p>
+      <div class="actions"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.0/NexoBoost-actualizado.exe">↓&nbsp; Descargar .exe para Windows</a><a class="btn secondary" href="app/demo.html">▶&nbsp; Ver demo</a></div>
+      <p class="small">✦ Windows 10/11: <a href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.0/NexoBoost-actualizado.exe">.exe</a> · Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">paquete completo con la biblioteca</a></p>
     </div>
     <div class="hero-art" aria-label="Ilustración del panel de rendimiento de NexoBoost">
       <div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✳</span>
@@ -67,8 +71,8 @@
   <section class="wrap section" id="funciones"><div class="section-head"><div class="kicker">POTENCIA CON TRANQUILIDAD</div><h2>Todo empieza por entender</h2><p>NexoBoost pone lo importante a la vista y te ayuda a decidir con más información.</p></div>
     <div class="features"><article class="feature"><div class="feature-icon">⌁</div><h3>RAM y almacenamiento</h3><p>La app de escritorio muestra la memoria en uso y el espacio libre de tu disco.</p></article><article class="feature"><div class="feature-icon">✧</div><h3>Modo Juego</h3><p>Organiza tus juegos de Steam y agrega los demás. Guarda un perfil para gráficos integrados, competitivo o streaming. <a href="app/demo.html?section=games">Probar en la demo ↗</a></p></article><article class="feature"><div class="feature-icon">✳</div><h3>Asistente local</h3><p>Pregunta sobre RAM, lag, juegos o streaming y recibe sugerencias privadas basadas en guías y reglas.</p></article></div>
   </section>
-  <section class="wrap pricing" id="planes"><h2>Planes NexoBoost</h2><p>Cada nivel incluye los tweaks del anterior. Plus y Creator están en vista previa.</p><div class="pricing-grid"><article class="pricing-card" data-tier="1"><span>Gratis</span><h3>Base</h3><strong>88 tweaks</strong><p>Rendimiento, conexión, juegos y personalización. Incluye Modo Juego.</p><p>60 de rendimiento y 28 de personalización</p><a href="app/demo.html?plan=1" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="2"><span>Premium</span><h3>Plus</h3><strong>126 tweaks</strong><p>Incluye Base y suma ajustes gráficos, rendimiento y personalización.</p><p>88 de rendimiento y 38 de personalización</p><a href="app/demo.html?plan=2" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="3"><span>Premium</span><h3>Creator</h3><strong>197 tweaks</strong><p>Incluye Plus y suma diagnóstico avanzado, OBS y más personalización.</p><p>129 de rendimiento y 68 de personalización</p><a href="app/demo.html?plan=3" class="btn">Ver biblioteca →</a></article></div></section>
-  <section class="wrap band" id="seguridad"><div class="band-card"><div class="band-copy"><div class="kicker">LISTO PARA EXPLORAR</div><h2>Un pequeño impulso para tu PC.</h2><p>Descarga NexoBoost para Windows o prueba la demo en el navegador.</p></div><div class="band-action" id="descargar"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.2.0/NexoBoost-actualizado.exe">↓&nbsp; Descargar NexoBoost.exe</a></div></div><p class="small">Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">descargar paquete Linux</a>, extráelo y conserva juntos nexoboost.py y tweaks-data.js (requiere Python 3 y Tkinter) · <a href="app/LEEME.txt">instrucciones</a>.</p></section>
+  <section class="wrap pricing" id="planes"><h2>Planes NexoBoost</h2><p>Precios de referencia en pesos chilenos (CLP). Los planes premium están en vista previa.</p><div class="pricing-grid"><article class="pricing-card" data-tier="1"><span>Gratis</span><h3>Base</h3><strong>88 tweaks</strong><p>Rendimiento, conexión, juegos y personalización. Incluye Modo Juego.</p><p>60 de rendimiento y 28 de personalización</p><p class="plan-price">Gratis · $0 CLP</p><a href="app/demo.html?plan=1" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="2"><span>Premium</span><h3>Plus</h3><strong>126 tweaks</strong><p>Incluye Base y suma ajustes gráficos, rendimiento y personalización.</p><p>88 de rendimiento y 38 de personalización</p><dl class="price-list"><dt>1 mes</dt><dd>$2.990</dd><dt>3 meses</dt><dd>$7.990</dd><dt>1 año</dt><dd>$24.990</dd></dl><a href="app/demo.html?plan=2" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="3"><span>Premium</span><h3>Creator</h3><strong>197 tweaks</strong><p>Incluye Plus y suma diagnóstico avanzado, OBS y más personalización.</p><p>129 de rendimiento y 68 de personalización</p><dl class="price-list"><dt>1 mes</dt><dd>$4.990</dd><dt>3 meses</dt><dd>$12.990</dd><dt>1 año</dt><dd>$39.990</dd></dl><a href="app/demo.html?plan=3" class="btn">Ver biblioteca →</a></article></div></section>
+  <section class="wrap band" id="seguridad"><div class="band-card"><div class="band-copy"><div class="kicker">LISTO PARA EXPLORAR</div><h2>Un pequeño impulso para tu PC.</h2><p>Descarga NexoBoost para Windows o prueba la demo en el navegador.</p></div><div class="band-action" id="descargar"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.0/NexoBoost-actualizado.exe">↓&nbsp; Descargar NexoBoost.exe</a></div></div><p class="small">Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">descargar paquete Linux</a>, extráelo y conserva juntos nexoboost.py y tweaks-data.js (requiere Python 3 y Tkinter) · <a href="app/LEEME.txt">instrucciones</a>.</p></section>
 
   <section class="wrap community" id="calificaciones" aria-labelledby="community-heading">
     <h2 id="community-heading">Descargas y calificaciones</h2>
@@ -99,7 +103,7 @@
 (() => {
   const repo = 'joaquinmunozmunoz2013-lgtm/nexoboost-web';
   const api = 'https://api.github.com/repos/' + repo;
-  const tags = ['v1.2.0','v1.1.0'];
+  const tags = ['v1.3.0','v1.2.0','v1.1.0'];
   const number = new Intl.NumberFormat('es');
   const choice = document.querySelector('#rating-choice');
   const ratingLink = document.querySelector('#rating-link');
