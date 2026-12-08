@@ -33,7 +33,7 @@
 </head>
 <body>
 <section class="gate" id="gate"><div class="gate-card"><div class="brand"><i>✳</i>Nexo<em>Boost</em></div><h1>Tu perfil, antes de empezar.</h1><p>Elige un apodo y NexoBoost generará un código local automáticamente.</p><form id="register"><label class="field-label" for="nickname">Apodo</label><input class="field" id="nickname" maxlength="20" autocomplete="nickname" required placeholder="Por ejemplo, Gamer01"><button class="btn" type="submit">Crear perfil y entrar&nbsp; →</button></form><p class="privacy-note">No escribas tu correo, contraseña ni datos personales. El perfil y código se guardan solo en este navegador; no es una cuenta online ni una licencia de pago.</p></div></section>
-<div class="app hidden" id="app"><aside class="side"><div class="brand"><i>✳</i>Nexo<em>Boost</em></div><div class="user-mini"><b id="userName">Perfil local</b><span id="userCode"></span></div><nav class="nav" id="nav"><button data-page="home" class="active">Inicio</button><button data-page="Internet y lag">Internet y lag</button><button data-page="Juegos">Juegos</button><button data-page="Optimizar">Optimizar</button><button data-page="Liberar espacio">Liberar espacio</button><button data-page="Planes">Planes</button><button data-page="Asistente local">Asistente IA</button><button data-page="Biblioteca tweaks">Biblioteca</button><button data-page="Ajustes">Ajustes</button></nav><div class="side-bottom">DEMO · WINDOWS Y LINUX<br>Sin cambios automáticos</div></aside><main class="main"><div class="topbar"><span id="crumb">Inicio</span><span class="pill">VISTA DEMOSTRATIVA</span></div><div class="page" id="page"></div></main></div><div class="toast" id="toast"></div>
+<div class="app hidden" id="app"><aside class="side"><div class="brand"><i>✳</i>Nexo<em>Boost</em></div><div class="user-mini"><b id="userName">Perfil local</b><span id="userCode"></span></div><nav class="nav" id="nav"><button data-page="home" class="active">Inicio</button><button data-page="Internet y lag">Internet y lag</button><button data-page="Modo Juego">Modo Juego</button><button data-page="Optimizar">Optimizar</button><button data-page="Liberar espacio">Liberar espacio</button><button data-page="Planes">Planes</button><button data-page="Asistente local">Asistente IA</button><button data-page="Biblioteca tweaks">Biblioteca</button><button data-page="Ajustes">Ajustes</button></nav><div class="side-bottom">DEMO · WINDOWS Y LINUX<br>Sin cambios automáticos</div></aside><main class="main"><div class="topbar"><span id="crumb">Inicio</span><span class="pill">VISTA DEMOSTRATIVA</span></div><div class="page" id="page"></div></main></div><div class="toast" id="toast"></div>
 <script src="tweaks-data.js"></script>
 <script>
 const sources={
@@ -71,10 +71,10 @@ const tips={
   ["STREAMER","Deja margen de subida","Ajusta el bitrate a los límites del servicio y a una velocidad de subida estable.","OBS Performance"]]
 };
 const page=document.querySelector('#page');let activeProfile=null;
-function setProfile(profile){activeProfile=profile;try{localStorage.setItem('nexoboost.profile',JSON.stringify(profile))}catch(_e){}document.querySelector('#userName').textContent=profile.name;document.querySelector('#userCode').textContent='Código local: '+profile.code;document.querySelector('#gate').classList.add('hidden');document.querySelector('#app').classList.remove('hidden');const requestedPlan=Number(new URLSearchParams(location.search).get('plan'));if([1,2,3].includes(requestedPlan)){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page==='Biblioteca tweaks'));render('Biblioteca tweaks',requestedPlan)}else{render('home')}}
+function setProfile(profile){activeProfile=profile;try{localStorage.setItem('nexoboost.profile',JSON.stringify(profile))}catch(_e){}document.querySelector('#userName').textContent=profile.name;document.querySelector('#userCode').textContent='Código local: '+profile.code;document.querySelector('#gate').classList.add('hidden');document.querySelector('#app').classList.remove('hidden');const requestedPlan=Number(new URLSearchParams(location.search).get('plan'));if([1,2,3].includes(requestedPlan)){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page==='Biblioteca tweaks'));render('Biblioteca tweaks',requestedPlan)}else if(new URLSearchParams(location.search).get('section')==='games'){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page==='Modo Juego'));render('Modo Juego')}else{render('home')}}
 function makeCode(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const bytes=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return Array.from(bytes,b=>alphabet[b%alphabet.length]).join('')}
 document.querySelector('#register').addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#nickname').value.trim().slice(0,20);if(!name)return;setProfile({name,code:makeCode()})});
-try{const saved=JSON.parse(localStorage.getItem('nexoboost.profile'));if(saved&&saved.name&&saved.code)setProfile(saved)}catch(_e){}
+
 document.querySelector('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.page)});
 function safe(text){const d=document.createElement('div');d.textContent=text;return d.innerHTML}
 function card(title,body,tag='RECOMENDACIÓN',source=''){const sourceLink=sources[source]?`<a target="_blank" rel="noopener noreferrer" href="${sources[source]}">Fuente: ${safe(source)} ↗</a>`:'';return `<article class="card"><span class="tag">${safe(tag)}</span><h3>${safe(title)}</h3><p>${safe(body)}</p>${sourceLink}</article>`}
@@ -87,6 +87,70 @@ function tweakCard(t) {
  return `<article class="card tweak-card" data-tier="${t.tier}"><span class="tag">${safe(t.category)} · ${safe(t.platform)} · ${planNames[t.tier-1]}</span><h3>${safe(t.title)}</h3><p class="tweak-description">${safe(t.change)}</p><div class="tweak-meta"><p><b class="impact-label">Impacto esperado</b> ${safe(t.impact)}</p><p><b class="risk-label" data-risk="${level}">Riesgo</b> ${safe(t.risk)}</p></div><a href="${safe(t.source)}" target="_blank" rel="noopener noreferrer">Ver fuente ↗</a></article>`;
 }
 function fillTweaks(){const list=window.NEXOBOOST_TWEAKS||[];const search=(document.querySelector('#tweakSearch')?.value||'').trim().toLowerCase();const cat=document.querySelector('#tweakCategory')?.value||'Todas';const tier=Number(document.querySelector('#tweakPlan').value);const included=list.filter(t=>t.tier<=tier);const filtered=included.filter(t=>(cat==='Todas'||t.category===cat)&&(!search||Object.values(t).join(' ').toLowerCase().includes(search)));document.querySelector('#tweakCount').textContent=`${filtered.length} de ${included.length} fichas`;document.querySelector('#tweakList').innerHTML=filtered.map(tweakCard).join('')||'<div class="notice">No hay resultados. Si falta tweaks-data.js, descarga el ZIP completo de la app.</div>'}
+const gameProfiles = ['Gráficos integrados','Competitivo','Streamer'];
+let gameLibrary = [];
+try {
+ const savedGames = JSON.parse(localStorage.getItem('nexoboost.games') || '[]');
+ if (Array.isArray(savedGames)) gameLibrary = savedGames.filter(game => game && typeof game.name === 'string' && gameProfiles[game.profile]);
+} catch {}
+function saveGameLibrary() {
+ try {
+   localStorage.setItem('nexoboost.games', JSON.stringify(gameLibrary));
+ } catch {
+   const warning=document.querySelector('#game-storage');
+   if (warning) warning.textContent='Tu navegador no permitió guardar la biblioteca.';
+ }
+}
+function renderGameMode() {
+ document.querySelector('#crumb').textContent='Modo Juego';
+ page.innerHTML=`<h1>Modo Juego</h1><p class="subtitle">Crea tu biblioteca con cualquier juego. La app de escritorio también puede importar los instalados en Steam.</p><form id="game-form" class="row tweak-tools"><input id="game-name" maxlength="100" aria-label="Agregar o buscar un juego" placeholder="Agregar por nombre o buscar" required><button class="btn">Agregar juego</button></form><p id="game-storage" class="muted" role="status"></p><p class="muted" id="game-count" aria-live="polite"></p><div id="game-list" class="cards"></div><div class="row"><button class="btn ghost" data-go="Juegos">Guía general de juegos</button></div>`;
+ const nameField=document.querySelector('#game-name');
+ const list=document.querySelector('#game-list');
+ function refresh() {
+   const query=nameField.value.trim().toLowerCase();
+   const games=gameLibrary.map((game,index)=>({game,index}))
+       .filter(({game})=>game.name.toLowerCase().includes(query)).sort((a,b)=>a.game.name.localeCompare(b.game.name,'es'));
+   document.querySelector('#game-count').textContent=games.length+' de '+gameLibrary.length+' juegos';
+   list.innerHTML=games.map(({game,index})=>`<article class="card"><h3>${safe(game.name)}</h3><div class="row tweak-tools"><select aria-label="Perfil de ${safe(game.name)}" data-game-profile="${index}">${gameProfiles.map((label,i)=>`<option value="${i}" ${i===game.profile?'selected':''}>${label}</option>`).join('')}</select><button class="btn" data-game-open="${index}">Ver recomendaciones</button><button class="btn ghost" data-game-remove="${index}">Quitar</button></div></article>`).join('')
+       || '<div class="notice">Agrega un juego o prueba otro nombre.</div>';
+ }
+ document.querySelector('#game-form').addEventListener('submit', event=>{
+   event.preventDefault();
+   const name=nameField.value.trim();
+   if (!name) return;
+   if (!gameLibrary.some(game=>game.name.toLowerCase()===name.toLowerCase())) {
+     gameLibrary.push({name,profile:0});
+     saveGameLibrary();
+   }
+   nameField.value='';
+   refresh();
+ });
+ nameField.addEventListener('input',refresh);
+ list.addEventListener('change', event=>{
+   const selector=event.target.closest('[data-game-profile]');
+   if (!selector) return;
+   gameLibrary[Number(selector.dataset.gameProfile)].profile=Number(selector.value);
+   saveGameLibrary();
+ });
+ list.addEventListener('click', event=>{
+   const open=event.target.closest('[data-game-open]');
+   const remove=event.target.closest('[data-game-remove]');
+   if (open) {
+     const game=gameLibrary[Number(open.dataset.gameOpen)];
+     tipsPage(gameProfiles[game.profile]);
+     const info=document.createElement('p');
+     info.className='subtitle';
+     info.textContent='Juego: '+game.name;
+     page.prepend(info);
+     page.insertAdjacentHTML('beforeend','<div class="row"><button class="btn ghost" data-go="Modo Juego">Volver a Modo Juego</button></div>');
+   } else if (remove) {
+     gameLibrary.splice(Number(remove.dataset.gameRemove),1);
+     saveGameLibrary();
+     refresh();
+   }
+ });
+ refresh();
+}
 function render(where, tier=1){
  if (typeof page.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
    page.getAnimations().forEach(animation=>animation.cancel());
@@ -96,11 +160,13 @@ if(where==='home'){document.querySelector('#crumb').textContent='Inicio';page.in
  if(where==='Internet y lag'||where==='Juegos'){tipsPage(where);return}
  if(where==='Optimizar'){document.querySelector('#crumb').textContent='Optimizar';page.innerHTML=`<div class="eyebrow">ELIGE TU ESTILO</div><h1>¿Cómo usas tu PC?</h1><p class="subtitle">El botón Optimizar muestra recomendaciones adecuadas para tu equipo. No aplica cambios por su cuenta.</p><div class="cards">${[['Gráficos integrados','Para gráficos integrados o memoria compartida.','Gráficos integrados'],['Competitivo','Para buscar respuesta estable en juegos.','Competitivo'],['Streamer','Para equilibrar juego, OBS y conexión.','Streamer']].map((x,i)=>`<article class="card profile-card"><div><span class="tag">PERFIL ${i+1}</span><h3>${safe(x[0])}</h3><p>${safe(x[1])}</p></div><button class="btn ghost" data-profile="${x[2]}">Ver ajustes</button></article>`).join('')}</div>`;return}
  if(where==='Liberar espacio'){document.querySelector('#crumb').textContent=where;page.innerHTML=`<div class="eyebrow">ALMACENAMIENTO</div><h1>Libera espacio con cuidado.</h1><p class="subtitle">En esta demo no podemos leer el disco. La app de escritorio muestra el espacio libre y abre las herramientas de tu sistema.</p><div class="cards">${card('Windows 10/11','Abre Configuración > Sistema > Almacenamiento > Recomendaciones de limpieza. Revisa la lista y decide qué borrar.','WINDOWS','Microsoft Support')}${card('Linux','Usa el analizador de disco de tu distribución y revisa la papelera. No borres carpetas del sistema ni cachés de aplicaciones abiertas.','LINUX')}${card('Qué evitar','No elimines archivos de Windows, controladores, partidas guardadas, Descargas o carpetas que no reconoces.','CUIDADO')}</div><div class="notice">La app no vacía la papelera ni borra archivos automáticamente.</div>`;return}
- if(where==='Planes'){document.querySelector('#crumb').textContent=where;page.innerHTML=`<h1>Planes NexoBoost</h1><p class="subtitle">Cada nivel incluye los ajustes del anterior. Explora los planes premium en vista previa.</p><div class="plan-grid"><article class="plan" data-tier="1"><span class="tag">Gratis</span><h3>Base</h3><strong>42 tweaks</strong><p>Diagnóstico, mantenimiento y primeros ajustes de Windows, Linux, red y juegos.</p><ul><li>30 de rendimiento</li><li>12 de personalización</li></ul><button data-plan="1">Ver biblioteca</button></article><article class="plan" data-tier="2"><span class="tag">Premium</span><h3>Plus</h3><strong>126 tweaks</strong><p>Incluye Base y suma ajustes gráficos, rendimiento y personalización.</p><ul><li>88 de rendimiento</li><li>38 de personalización</li></ul><button data-plan="2">Ver biblioteca</button></article><article class="plan" data-tier="3"><span class="tag">Premium</span><h3>Creator</h3><strong>197 tweaks</strong><p>Incluye Plus y suma diagnóstico avanzado, OBS y más personalización.</p><ul><li>129 de rendimiento</li><li>68 de personalización</li></ul><button data-plan="3">Ver biblioteca</button></article></div>`;return}
+ if(where==='Modo Juego'){renderGameMode();return}
+ if(where==='Planes'){document.querySelector('#crumb').textContent=where;page.innerHTML=`<h1>Planes NexoBoost</h1><p class="subtitle">Cada nivel incluye los ajustes del anterior. Explora los planes premium en vista previa.</p><div class="plan-grid"><article class="plan" data-tier="1"><span class="tag">Gratis</span><h3>Base</h3><strong>88 tweaks</strong><p>Rendimiento, conexión, juegos y personalización. Incluye Modo Juego.</p><ul><li>60 de rendimiento</li><li>28 de personalización</li></ul><button data-plan="1">Ver biblioteca</button></article><article class="plan" data-tier="2"><span class="tag">Premium</span><h3>Plus</h3><strong>126 tweaks</strong><p>Incluye Base y suma ajustes gráficos, rendimiento y personalización.</p><ul><li>88 de rendimiento</li><li>38 de personalización</li></ul><button data-plan="2">Ver biblioteca</button></article><article class="plan" data-tier="3"><span class="tag">Premium</span><h3>Creator</h3><strong>197 tweaks</strong><p>Incluye Plus y suma diagnóstico avanzado, OBS y más personalización.</p><ul><li>129 de rendimiento</li><li>68 de personalización</li></ul><button data-plan="3">Ver biblioteca</button></article></div>`;return}
  if(where==='Asistente local'){document.querySelector('#crumb').textContent='Asistente IA';page.innerHTML=`<div class="eyebrow">ASISTENTE NEXO · LOCAL</div><h1>¿Qué le pasa a tu PC?</h1><p class="subtitle">Escribe una pregunta sobre RAM, espacio, lag, juegos o streaming.</p><div id="assistantLog" class="chat-log"><p><b>Nexo:</b> ¡Hola! Puedo sugerir pasos seguros según tu pregunta.</p></div><form id="assistantForm" class="chat-form"><input id="assistantInput" maxlength="500" autocomplete="off" placeholder="Ej.: tengo lag cuando juego por Wi-Fi" required><button class="btn" type="submit">Enviar</button></form><div class="notice">Prototipo basado en reglas y guías; no es un modelo de IA online. No envía ni guarda el chat. La demo usa datos de ejemplo.</div>`;document.querySelector('#assistantInput').focus();return}
  if(where==='Biblioteca tweaks'){document.querySelector('#crumb').textContent='Biblioteca de tweaks';const list=window.NEXOBOOST_TWEAKS||[];const cats=['Todas',...new Set(list.map(t=>t.category))];page.innerHTML=`<div class="eyebrow">AJUSTES DOCUMENTADOS</div><h1>Biblioteca de tweaks</h1><p class="subtitle">Cada ficha explica qué cambia, impacto esperado y riesgo. El efecto varía según el equipo; no prometemos una cantidad fija de FPS.</p><div class="tweak-tools"><input id="tweakSearch" placeholder="Buscar por tema o sistema" autocomplete="off"><select id="tweakCategory">${cats.map(c=>`<option>${safe(c)}</option>`).join('')}</select><select id="tweakPlan" aria-label="Plan"><option value="1">Base</option><option value="2">Plus</option><option value="3">Creator</option></select><span id="tweakCount"></span></div><div class="cards" id="tweakList"></div><div class="notice">Los ajustes de sistema son manuales. Lee el riesgo y la guía antes de probar; cambia uno por vez y conserva una forma de revertirlo.</div>`;const plan=document.querySelector('#tweakPlan');plan.value=String(tier);plan.addEventListener('change',fillTweaks);document.querySelector('#tweakSearch').addEventListener('input',fillTweaks);document.querySelector('#tweakCategory').addEventListener('change',fillTweaks);fillTweaks();return}
  if(where==='Ajustes'){document.querySelector('#crumb').textContent=where;let saved=activeProfile||{};try{saved=JSON.parse(localStorage.getItem('nexoboost.profile')||'{}')||saved}catch(_e){}page.innerHTML=`<div class="eyebrow">PREFERENCIAS LOCALES</div><h1>Ajustes y privacidad</h1><p class="subtitle">El perfil se guarda en este navegador cuando está permitido. La demo no envía telemetría ni realiza pruebas de red.</p><div class="cards">${card('Perfil local','Apodo: '+(saved.name||'Perfil local')+' · Código: '+(saved.code||'No disponible'),'LOCAL')}${card('Datos del equipo','Las cifras de RAM y disco de esta página son ejemplos. La demo no detecta tu sistema.','DEMO')}${card('Cambios y limpieza','No modifica ajustes, no detiene procesos y no borra archivos. Tú decides qué cambiar.','CONTROL')}${card('Planes','Base es gratis. Plus y Creator están disponibles para explorar en vista previa.','PLANES')}${card('Ping','La demo no hace ping. Solo la versión de Windows incluye una prueba voluntaria al host que escribas.','PRIVACIDAD')}</div>`;return}}
 document.addEventListener('click',e=>{const plan=e.target.closest('[data-plan]');if(plan){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page==='Biblioteca tweaks'));render('Biblioteca tweaks',Number(plan.dataset.plan));return}const go=e.target.closest('[data-go]');if(go){const target=go.dataset.go;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===target));render(target);return}const prof=e.target.closest('[data-profile]');if(prof){tipsPage(prof.dataset.profile);return}});
 document.addEventListener('submit',e=>{if(e.target.id==='assistantForm'){e.preventDefault();sendAssistant()}});
+try{const saved=JSON.parse(localStorage.getItem('nexoboost.profile'));if(saved&&saved.name&&saved.code)setProfile(saved)}catch(_e){}
 </script>
 </body></html>
