@@ -1,0 +1,33 @@
+NEXOBOOST — PROTOTIPO DE ESCRITORIO
+
+VERSIONES
+- Windows 10/11: NexoBoost-actualizado.exe (Windows Forms / .NET Framework).
+- Linux: nexoboost.py (Python 3 y Tkinter; RAM leída desde /proc/meminfo).
+- Demo del navegador: demo.html (usa datos de ejemplo; no puede medir tu PC).
+- Página del proyecto: ../web/index.html.
+
+REGISTRO LOCAL
+En el primer inicio pide solo un apodo y crea un código local automáticamente. El perfil se guarda en este equipo. No escribas correo, contraseña ni datos personales. El código no es una cuenta online ni una licencia.
+
+FUNCIONES
+- Indicadores locales de RAM y espacio libre en la app de escritorio.
+- Guías de Internet/lag, juegos y limpieza segura.
+- Perfiles de recomendaciones: gráficos integrados, competitivo y streamer.
+- Pantalla de ajustes con perfil, sistema, privacidad y alcance de las funciones.
+- Asistente local basado en reglas y guías para RAM, almacenamiento, lag, juegos y streaming; no es un modelo de IA online y no guarda ni envía el chat.
+- Biblioteca de 198 fichas: 130 de rendimiento y 68 de personalización/accesibilidad, cada una con cambio, impacto esperado, riesgo y fuente. Usa búsqueda y categorías; el texto largo se ajusta para que no quede cortado. No se aplican solas.
+- Ventana que se adapta mejor al espacio de pantalla, entrada gradual y botones con transición al pasar el cursor.
+- Planes escalonados en vista previa: Base, Plus y Creator aumentan biblioteca/funciones. No tienen precios configurados, cobros ni bloqueos activos.
+- Prueba de ping opcional en Windows: envía cuatro solicitudes al único host que escriba el usuario y espera diez segundos entre mediciones. Ese servidor podría registrar la IP pública; el ping puede diferir del juego. La versión Linux no incluye esta prueba todavía.
+- Planes Base, Plus y Creator en vista previa. No hay cobros, tarjetas ni desbloqueos reales.
+
+USO
+Windows: abre NexoBoost-actualizado.exe. Si Windows muestra un bloqueo o aviso, no lo omitas; pide a una persona adulta que revise el archivo.
+Linux: extrae el ZIP completo y ejecuta `python3 nexoboost.py` dentro de la carpeta que contiene también `tweaks-data.js`.
+
+En algunas distribuciones Linux hay que instalar el paquete Tkinter de la distribución (a menudo python3-tk).
+
+SEGURIDAD Y LÍMITES
+NexoBoost no modifica el registro, no apaga servicios, no hace overclock y no borra archivos automáticamente. Para liberar espacio, la app abre la herramienta de almacenamiento de Windows o muestra pasos para Linux; el usuario elige qué limpiar.
+
+Las recomendaciones son una selección inicial, no una lista completa para todas las PC, juegos o distribuciones. Cambia una opción a la vez y usa las guías enlazadas para comprobar detalles. La demo del navegador no hace pruebas de red. El ejecutable es un prototipo sin firma digital.
