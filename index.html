@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#100d24">
+  <meta name="theme-color" content="#0a1510">
   <title>NexoBoost — dale energía a tu PC</title>
   <meta name="description" content="NexoBoost te ayuda a revisar el estado de tu PC y entender recomendaciones para Windows y Linux.">
   <style>
-    :root{color-scheme:dark;--bg:#100d24;--panel:#111528;--panel2:#171b32;--text:#f6f5ff;--muted:#aaaec7;--lime:#54f5dc;--purple:#ad89ff;--line:#292e4b;--cyan:#ff9fd5}
+    :root{color-scheme:dark;--bg:#0a1510;--panel:#111528;--panel2:#171b32;--text:#f6f5ff;--muted:#aaaec7;--lime:#54f5dc;--purple:#ad89ff;--line:#292e4b;--cyan:#ff9fd5}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 76% 10%,#29205a66 0,transparent 35%),radial-gradient(ellipse at 5% 48%,#104b5350 0,transparent 31%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
     a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-size:20px;letter-spacing:-.5px}.brand-mark{width:33px;height:33px;border-radius:11px;background:linear-gradient(145deg,var(--lime),#6be1c7);display:grid;place-items:center;color:#141726;font-size:19px;box-shadow:0 0 24px #54f5dc52}.brand em{font-style:normal;color:var(--lime)}nav{display:flex;align-items:center;gap:28px}nav a{font-size:13px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}.nav-cta{padding:9px 14px;border:1px solid #444565;border-radius:10px;color:var(--text)}
     .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:28px;padding:60px 0 70px;min-height:535px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.pulse{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 11px var(--lime)}h1{font-size:clamp(45px,6.5vw,75px);line-height:.99;letter-spacing:-4px;margin:20px 0 21px;max-width:620px}h1 .shine{color:transparent;background:linear-gradient(95deg,var(--lime),#7fe8cb 55%,#a48aff);background-clip:text;-webkit-background-clip:text}.lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:535px;margin:0 0 25px}.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:800;transition:transform .18s,box-shadow .18s,border-color .18s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--lime);color:#111522;box-shadow:0 8px 28px #54f5dc30}.primary:hover{box-shadow:0 10px 34px #54f5dc58}.secondary{border:1px solid #3b405f;background:#15182a;color:var(--text)}.small{font-size:11px;color:#888da8;margin:14px 0 0}.hero-art{position:relative;min-height:390px;display:grid;place-items:center}.orbit{position:absolute;width:370px;height:370px;border:1px solid #8971ff38;border-radius:50%;box-shadow:inset 0 0 60px #765cf410,0 0 70px #6a58d912}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #57ddd826;border-radius:50%;inset:31px}.orbit:after{inset:68px;border-color:#54f5dc18}.spark{position:absolute;color:var(--lime);font-size:19px;animation:float 4s ease-in-out infinite}.s1{top:35px;right:65px}.s2{bottom:50px;left:38px;color:var(--cyan);animation-delay:1s}.s3{top:87px;left:24px;color:#a58bff;animation-delay:.5s}@keyframes float{50%{transform:translateY(-9px) rotate(18deg)}}.dash{position:relative;width:min(430px,100%);padding:18px;border-radius:19px;background:linear-gradient(145deg,#1b2039eF,#111527f5);border:1px solid #424768;box-shadow:0 34px 90px #02030b99,0 0 50px #8765ff1a;transform:rotate(-2deg)}.dash-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #303552;padding-bottom:13px;color:#b9bdd4;font-size:11px}.mini-brand{display:flex;align-items:center;gap:7px;font-weight:750;color:var(--text)}.mini-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:var(--lime);color:#121626}.window-dots{letter-spacing:3px;color:#747c9a}.dash-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px}.dash-title strong{font-size:14px}.live{color:var(--lime);font-size:10px;background:#54f5dc17;padding:4px 8px;border-radius:99px}.health{display:grid;grid-template-columns:126px 1fr;gap:16px;align-items:center;background:#0d1120;border:1px solid #262d48;padding:14px;border-radius:14px}.ring{width:111px;height:111px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) 0 78%,#30344b 78% 100%);position:relative}.ring:before{content:"";position:absolute;inset:8px;background:#101426;border-radius:50%}.ring span{position:relative;font-size:24px;font-weight:850}.ring small{font-size:9px;color:var(--muted);display:block;text-align:center;font-weight:500}.health-copy b{font-size:13px}.health-copy p{font-size:10px;color:var(--muted);line-height:1.5;margin:5px 0}.bars{display:grid;gap:10px;margin-top:13px}.bar-row{display:grid;grid-template-columns:92px 1fr 29px;gap:8px;align-items:center;font-size:9px;color:#a9aec6}.track{height:5px;background:#292e45;border-radius:9px;overflow:hidden}.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan))}.bar-row:nth-child(2) i{background:linear-gradient(90deg,#46c9b6,var(--lime))}.bar-row:nth-child(3) i{background:linear-gradient(90deg,#ffb861,#ffdf72)}.tip{display:flex;align-items:center;gap:9px;margin-top:13px;padding:10px 11px;border:1px solid #5b4e3477;border-radius:11px;background:#3c321922;font-size:10px;color:#e9d9ad}.tip b{color:#ffe17d}.float-card{position:absolute;right:0;bottom:31px;padding:11px 13px;border-radius:13px;border:1px solid #3d4a57;background:#151b28;box-shadow:0 12px 36px #03040b88;font-size:10px;color:var(--muted);transform:rotate(3deg)}.float-card strong{display:block;color:var(--text);font-size:12px}.float-card span{color:var(--lime)}
@@ -40,39 +40,62 @@
 .community-card a{color:var(--lime);border:1px solid #7863a5}
 @media(max-width:680px){.community-grid{grid-template-columns:1fr}}
 
-.price-list{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:8px 0 13px;padding:9px;border-radius:9px;background:#100d24;color:var(--text)}
+.price-list{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:8px 0 13px;padding:9px;border-radius:9px;background:#0a1510;color:var(--text)}
 .price-list dd{margin:0;font-weight:750}.price-list dt{margin:0}
 .plan-price{font-weight:750;color:var(--accent);min-height:0!important}
+.checkout-dialog{width:min(460px,calc(100% - 28px));margin:auto;padding:24px;border:1px solid #7863a5;border-radius:18px;background:#21183a;color:var(--text)}
+.checkout-dialog::backdrop{background:#0a1510c7}
+.checkout-dialog h2{margin:0 0 6px}
+.checkout-dialog label,.checkout-dialog select{display:block;width:100%;margin-top:8px}
+.checkout-dialog select{font:inherit;padding:8px;background:#0a1510;color:var(--text);border:1px solid #7863a5;border-radius:8px}
+.checkout-dialog output{display:block;margin:12px 0;color:#54f5dc;font-size:1.4rem;font-weight:800}
+.checkout-dialog .btn{cursor:pointer}
+</style>
+<style>
+:root{--bg:#0a1510;--lime:#82f3ac;--panel:#16271f;--muted:#b3c4b9;--line:#304d3c}
+body{background:radial-gradient(ellipse at 80% 10%,#204f343f,transparent 45%),var(--bg)}
+.hero>*{min-width:0}.hero h1 .shine{background:linear-gradient(100deg,#82f3ac,#ddffc7);background-clip:text}
+.catalog-preview{border:1px solid #42624d;border-radius:20px;background:linear-gradient(135deg,#1d3526,#101e17);padding:clamp(18px,3vw,32px);box-shadow:0 24px 60px #0004}
+.preview-top{display:flex;justify-content:space-between;gap:8px;color:var(--lime);font-size:.82rem}
+.catalog-preview h2{font-size:1.65rem;margin:20px 0 12px}.catalog-preview label,.catalog-preview dt{color:var(--muted);font-size:.85rem}
+.catalog-preview select{display:block;width:100%;margin:6px 0 18px;background:#0b1911;color:#f3fff5;border:1px solid #53765e;border-radius:9px;padding:10px;font:inherit}
+.catalog-preview dd{margin:2px 0 12px;line-height:1.45}.catalog-preview a{color:var(--lime);font-weight:650}
+:focus-visible{outline:3px solid #c4f599;outline-offset:3px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.catalog-preview{width:100%}}
 </style>
 </head>
 <body>
 <header class="wrap nav">
   <a class="brand" href="#inicio" aria-label="NexoBoost inicio"><span class="brand-mark">✳</span><span>Nexo<em>Boost</em></span></a>
-  <nav><a href="#funciones">Funciones</a><a href="#seguridad">Cómo funciona</a><a href="#planes">Planes</a><a href="#calificaciones">Calificaciones</a><a class="nav-cta" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.1/NexoBoost-actualizado.exe">Descargar .exe ↗</a></nav>
+  <nav><a href="#funciones">Funciones</a><a href="#seguridad">Descargas</a><a href="#planes">Planes</a><a href="#calificaciones">Calificaciones</a><a class="nav-cta" href="app/NexoBoost-actualizado.exe" download="NexoBoost-actualizado.exe">Descargar .exe ↗</a></nav>
 </header>
 <main id="inicio">
   <section class="wrap hero">
     <div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> WINDOWS 10/11 · LINUX</div>
-      <h1>Tu PC tiene<br>un <span class="shine">siguiente nivel.</span></h1>
-      <p class="lead">Mira la RAM y el espacio disponible, revisa consejos de red y juegos, y elige un perfil para gráficos integrados, competitivo o streaming. Cada paso queda bajo tu control.</p>
-      <div class="actions"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.1/NexoBoost-actualizado.exe">↓&nbsp; Descargar .exe para Windows</a><a class="btn secondary" href="app/demo.html">▶&nbsp; Ver demo</a></div>
-      <p class="small">✦ Windows 10/11: <a href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.1/NexoBoost-actualizado.exe">.exe</a> · Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">paquete completo con la biblioteca</a></p>
+      <h1>Ajustá tu PC<br><span class="shine">para jugar.</span></h1>
+      <p class="lead">Explorá 197 ajustes para juegos, conexión y escritorio. Cada ficha explica qué cambia, qué impacto esperar y qué riesgo tiene. El plan gratis incluye 88.</p>
+      <div class="actions"><a class="btn primary" href="app/NexoBoost-actualizado.exe" download="NexoBoost-actualizado.exe">↓&nbsp; Descargar .exe para Windows</a><a class="btn secondary" href="app/demo.html">▶&nbsp; Ver demo</a></div>
+      <p class="small">✦ Windows 10/11: <a href="app/NexoBoost-actualizado.exe" download="NexoBoost-actualizado.exe">.exe</a> · Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">paquete completo con la biblioteca</a></p>
     </div>
-    <div class="hero-art" aria-label="Ilustración del panel de rendimiento de NexoBoost">
-      <div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✳</span>
-      <div class="dash"><div class="dash-top"><span class="mini-brand"><i class="mini-icon">✳</i> NexoBoost</span><span class="window-dots">● ● ●</span></div>
-        <div class="dash-title"><strong>Vista de ejemplo</strong><span class="live">● DATOS ILUSTRATIVOS</span></div>
-        <div class="health"><div class="ring"><span>78<small>ESTADO</small></span></div><div class="health-copy"><b>¡Vas por buen camino!</b><p>Revisa estas ideas para mantener tu equipo ordenado y al día.</p><div class="bars"><div class="bar-row"><span>Procesador</span><div class="track"><i style="width:32%"></i></div><b>32%</b></div><div class="bar-row"><span>Memoria</span><div class="track"><i style="width:58%"></i></div><b>58%</b></div><div class="bar-row"><span>Almacenamiento</span><div class="track"><i style="width:74%"></i></div><b>74%</b></div></div></div></div>
-        <div class="tip">✦ <span><b>Una idea para ti</b> · Revisa qué apps se inician con Windows.</span></div>
-      </div><div class="float-card"><strong><span>✦</span> Recomendación lista</strong> Tú decides cuándo revisarla</div>
-    </div>
+    <aside class="catalog-preview" aria-labelledby="preview-title">
+      <div class="preview-top"><span>NexoBoost / Biblioteca</span><span>Plan Base</span></div>
+      <h2 id="preview-title">Explorá un ajuste</h2>
+      <label for="preview-select">Ficha del catálogo</label>
+      <select id="preview-select"><option>Revisar apps de inicio</option></select>
+      <dl id="preview-details" aria-live="polite">
+        <dt>Qué cambia</dt><dd>Elegís qué aplicaciones se abren al iniciar sesión en Windows.</dd>
+        <dt>Impacto esperado</dt><dd>Puede reducir el trabajo en segundo plano durante el arranque.</dd>
+        <dt>Riesgo</dt><dd>Bajo. Revisá qué hace cada aplicación antes de desactivarla.</dd>
+      </dl>
+      <a href="app/demo.html?plan=1">Abrir la biblioteca gratis →</a>
+    </aside>
   </section>
-  <div class="wrap trust"><span><b class="check">✓</b> Windows y Linux</span><span><b class="check">✓</b> Perfil local y código generado</span><span><b class="check">✓</b> Sin cambios automáticos</span></div>
-  <section class="wrap section" id="funciones"><div class="section-head"><div class="kicker">POTENCIA CON TRANQUILIDAD</div><h2>Todo empieza por entender</h2><p>NexoBoost pone lo importante a la vista y te ayuda a decidir con más información.</p></div>
-    <div class="features"><article class="feature"><div class="feature-icon">⌁</div><h3>RAM y almacenamiento</h3><p>La app de escritorio muestra la memoria en uso y el espacio libre de tu disco.</p></article><article class="feature"><div class="feature-icon">✧</div><h3>Modo Juego</h3><p>Organiza tus juegos de Steam y agrega los demás. Guarda un perfil para gráficos integrados, competitivo o streaming. <a href="app/demo.html?section=games">Probar en la demo ↗</a></p></article><article class="feature"><div class="feature-icon">✳</div><h3>Asistente local</h3><p>Pregunta sobre RAM, lag, juegos o streaming y recibe sugerencias privadas basadas en guías y reglas.</p></article></div>
+  <div class="wrap trust"><span><b class="check">✓</b> Windows y Linux</span><span><b class="check">✓</b> Perfil local y código generado</span><span><b class="check">✓</b> Riesgo explicado en cada ficha</span></div>
+  <section class="wrap section" id="funciones"><div class="section-head"><h2>Qué podés hacer con NexoBoost</h2></div>
+    <div class="features"><article class="feature"><div class="feature-icon">⌁</div><h3>Monitor de rendimiento</h3><p>En Windows, consultá CPU, RAM y GPU en un gráfico con uso actual, promedio y máximo. También podés revisar el espacio libre.</p></article><article class="feature"><div class="feature-icon">✧</div><h3>Modo Juego</h3><p>Organiza tus juegos de Steam y agrega los demás. Guarda un perfil para gráficos integrados, competitivo o streaming. <a href="app/demo.html?section=games">Probar en la demo ↗</a></p></article><article class="feature"><div class="feature-icon">✳</div><h3>Asistente local</h3><p>Pregunta sobre RAM, lag, juegos o streaming y recibe sugerencias privadas basadas en guías y reglas.</p></article></div>
   </section>
   <section class="wrap pricing" id="planes"><h2>Planes NexoBoost</h2><p>Precios de referencia en dólares estadounidenses (USD). Los planes premium están en vista previa.</p><div class="pricing-grid"><article class="pricing-card" data-tier="1"><span>Gratis</span><h3>Base</h3><strong>88 tweaks</strong><p>Rendimiento, conexión, juegos y personalización. Incluye Modo Juego.</p><p>60 de rendimiento y 28 de personalización</p><p class="plan-price">Gratis · $0 USD</p><a href="app/demo.html?plan=1" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="2"><span>Premium</span><h3>Plus</h3><strong>126 tweaks</strong><p>Incluye Base y suma ajustes gráficos, rendimiento y personalización.</p><p>88 de rendimiento y 38 de personalización</p><dl class="price-list"><dt>1 mes</dt><dd>$2.99</dd><dt>3 meses</dt><dd>$7.99</dd><dt>1 año</dt><dd>$24.99</dd></dl><a href="app/demo.html?plan=2" class="btn">Ver biblioteca →</a></article><article class="pricing-card" data-tier="3"><span>Premium</span><h3>Creator</h3><strong>197 tweaks</strong><p>Incluye Plus y suma diagnóstico avanzado, OBS y más personalización.</p><p>129 de rendimiento y 68 de personalización</p><dl class="price-list"><dt>1 mes</dt><dd>$4.99</dd><dt>3 meses</dt><dd>$12.99</dd><dt>1 año</dt><dd>$39.99</dd></dl><a href="app/demo.html?plan=3" class="btn">Ver biblioteca →</a></article></div></section>
-  <section class="wrap band" id="seguridad"><div class="band-card"><div class="band-copy"><div class="kicker">LISTO PARA EXPLORAR</div><h2>Un pequeño impulso para tu PC.</h2><p>Descarga NexoBoost para Windows o prueba la demo en el navegador.</p></div><div class="band-action" id="descargar"><a class="btn primary" href="https://github.com/joaquinmunozmunoz2013-lgtm/nexoboost-web/releases/download/v1.3.1/NexoBoost-actualizado.exe">↓&nbsp; Descargar NexoBoost.exe</a></div></div><p class="small">Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">descargar paquete Linux</a>, extráelo y conserva juntos nexoboost.py y tweaks-data.js (requiere Python 3 y Tkinter) · <a href="app/LEEME.txt">instrucciones</a>.</p></section>
+  <section class="wrap band" id="seguridad"><div class="band-card"><div class="band-copy"><h2>Descargas para tu equipo</h2><p>Descarga NexoBoost para Windows o prueba la demo en el navegador.</p></div><div class="band-action" id="descargar"><a class="btn primary" href="app/NexoBoost-actualizado.exe" download="NexoBoost-actualizado.exe">↓&nbsp; Descargar NexoBoost.exe</a></div></div><p class="small">Linux: <a href="app/nexoboost-actualizado.zip" download="nexoboost-actualizado.zip">descargar paquete Linux</a>, extráelo y conserva juntos nexoboost.py y tweaks-data.js (requiere Python 3 y Tkinter) · <a href="app/LEEME.txt">instrucciones</a>.</p></section>
 
   <section class="wrap community" id="calificaciones" aria-labelledby="community-heading">
     <h2 id="community-heading">Descargas y calificaciones</h2>
@@ -80,7 +103,7 @@
       <article class="community-card">
         <h3>Descargas de Windows</h3>
         <p class="community-number" id="download-count" role="status">Consultando…</p>
-        <p>Descargas del .exe de las versiones publicadas desde la 1.1.0. Una persona puede descargarlo más de una vez.</p>
+        <p>Histórico de descargas en GitHub Releases (v1.1.0 a v1.3.1). Las descargas directas de esta página quedan fuera del contador.</p>
       </article>
       <article class="community-card">
         <h3>Calificación de la app</h3>
@@ -98,6 +121,7 @@
   </section>
 </main>
 <footer class="wrap"><span class="footer-brand">✳ NexoBoost</span><span>Un equipo más claro, paso a paso.</span><span>Prototipo · Windows 10/11 y Linux</span></footer>
+
 
 <script>
 (() => {
@@ -157,6 +181,28 @@
   }
   showDownloads();
   showRatings();
+})();
+</script>
+<script src="app/tweaks-data.js"></script>
+<script>
+(() => {
+  const picker = document.getElementById('preview-select');
+  const entries = document.querySelectorAll('#preview-details dd');
+  const choices = [];
+  const categories = new Set();
+  for (const item of window.NEXOBOOST_TWEAKS || []) {
+    if (item.tier !== 1 || categories.has(item.category)) continue;
+    categories.add(item.category);
+    choices.push(item);
+  }
+  if (!choices.length) return;
+  picker.replaceChildren(...choices.map((item,i) => new Option(item.category + ' · ' + item.title, String(i))));
+  function showEntry() {
+    const item = choices[picker.selectedIndex];
+    [item.change,item.impact,item.risk].forEach((value,i) => { entries[i].textContent = value; });
+  }
+  picker.addEventListener('change', showEntry);
+  showEntry();
 })();
 </script>
 </body>
